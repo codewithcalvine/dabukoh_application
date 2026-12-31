@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--PrimaryColor);
+  color: var(--SecondaryColor);
+}
+
+:root {
+  --PrimaryColor: #F3EEE3;
+  --SecondaryColor: #111111;
+  --AccentColor: #D9541E;
+
+  --PrimaryFont: 'Roboto Slab', serif;
+  --SecondaryFont: 'Roboto', sans-serif;
+  --AccentFont: 'Roboto Mono', monospace;
+
+  --PrimaryFontSize: 2.5em;
+  --SecondaryFontSize: 1.7em;
+  --AccentFontSize: 1em;
+
+  --PrimaryFontWeight: 800;
+  --SecondaryFontWeight: 400;
+  --AccentFontWeight: 300;
+
+  --PrimaryLetterSpacing: 0.05em;
+  --SecondaryLetterSpacing: 0.02em;
+  --AccentLetterSpacing: 0.01em;
+
+  --PrimaryLineHeight: 1.5;
+  --SecondaryLineHeight: 1.2;
+
+  --AccentFontStyle: italic;
+}
+
+a {
+  text-decoration: none;
+}

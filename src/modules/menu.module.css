@@ -1,0 +1,261 @@
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0rem 2rem;
+  margin: 0 auto;
+  background-color: color-mix(in srgb, var(--PrimaryColor) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid color-mix(in srgb, var(--SecondaryColor) 15%, transparent);
+  box-shadow:
+    0 10px 30px hsla(0, 0%, 0%, 0.1),
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.35);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, width 0.3s ease;
+}
+
+.menu:hover {
+  background-color: color-mix(in srgb, var(--PrimaryColor) 86%, transparent);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.menuLogo {
+  position: relative;
+  z-index: 60;
+}
+
+.menuLogo a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.menuLogo img {
+  display: block;
+  height: 2.25rem;
+  width: auto;
+}
+
+.brandName {
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--SecondaryFontSize);
+  font-weight: 800;
+  letter-spacing: var(--PrimaryLetterSpacing);
+  line-height: var(--SecondaryLineHeight);
+  color: var(--SecondaryColor);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--PrimaryColor) 60%, transparent);
+}
+
+.menuLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuLink a {
+  position: relative;
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--SecondaryFontSize);
+  font-weight: 700;
+  letter-spacing: var(--SecondaryLetterSpacing);
+  line-height: var(--SecondaryLineHeight);
+  color: var(--SecondaryColor);
+  text-decoration: none;
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--PrimaryColor) 60%, transparent);
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.menuLink a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 100%;
+  height: 0.5px;
+  background-color: currentColor;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menuLink a:hover,
+.menuLink a:focus-visible {
+  color: var(--SecondaryColor);
+  opacity: 0.9;
+}
+
+.menuLink a:hover::after,
+.menuLink a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.menuLink a:focus-visible {
+  outline: 0.5px solid var(--SecondaryColor);
+  outline-offset: 0.35rem;
+  border-radius: 4px;
+}
+
+.hamburger,
+.mobileDrawer {
+  display: none;
+}
+
+
+@media (min-width: 769px) {
+  .menu {
+    top: 1rem;
+    width: min(88%, 1120px);
+    margin: 1rem auto 0;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    background: var(--PrimaryColro);
+    border: 1px solid color-mix(in srgb, var(--SecondaryColor) 18%, transparent);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu {
+    padding: 0.9rem 1.25rem;
+  }
+
+  .desktopNav,
+  .desktopCta {
+    display: none;
+  }
+
+  .hamburger {
+    position: relative;
+    z-index: 60;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: #000000;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .hamburgerLine {
+    display: block;
+    width: 1.65rem;
+    height: 2.5px;
+    background-color: #000000;
+    border-radius: 999px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .hamburgerOpen .hamburgerLine:first-child {
+    transform: translateY(4.25px) rotate(45deg);
+  }
+
+  .hamburgerOpen .hamburgerLine:last-child {
+    transform: translateY(-4.25px) rotate(-45deg);
+  }
+
+  .mobileDrawer {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5.5rem 1.5rem 2rem;
+    background-color: var(--PrimaryColor);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.3s ease;
+  }
+
+  .mobileDrawerOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobileLinks {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobileLinkItem {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0s;
+  }
+
+  .mobileDrawerOpen .mobileLinkItem {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(80ms + var(--stagger-index, 0) * 75ms);
+  }
+
+  .mobileLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0.25rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.5rem, 6.5vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--SecondaryColor);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--SecondaryColor) 18%, transparent);
+    transition: color 0.2s ease, padding-left 0.25s ease, border-bottom-color 0.2s ease;
+  }
+
+  .mobileLink:hover,
+  .mobileLink:focus-visible {
+    color: #D9541E;
+    border-bottom-color: color-mix(in srgb, #D9541E 45%, transparent);
+    padding-left: 0.65rem;
+  }
+
+  .mobileCta {
+    padding-top: 1.5rem;
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0s;
+  }
+
+  .mobileDrawerOpen .mobileCta {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(80ms + var(--stagger-index, 4) * 75ms);
+  }
+}

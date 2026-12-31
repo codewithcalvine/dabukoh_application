@@ -1,0 +1,65 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 1400px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.herocontent {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.herotext {
+  max-width: 100%;
+  margin: 0 0 clamp(2.5rem, 6vh, 4rem) 0;
+  font-family: var(--PrimaryFont, 'Roboto Slab', serif);
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  font-weight: var(--PrimaryFontWeight, 800);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--PrimaryColor, #F3EEE3);
+  pointer-events: auto;
+}
+
+.herotext :global(.split-line) {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 100svh;
+    min-height: 480px;
+  }
+
+  .herocontent {
+    padding: 0 1rem;
+  }
+
+  .herotext {
+    max-width: 92%;
+    margin: 0 0 1.5rem 0;
+    font-size: clamp(1.3rem, 5.2vw, 1.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .herotext br {
+    display: none;
+  }
+}
