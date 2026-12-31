@@ -55,7 +55,7 @@ export default function Menu({ logoSrc }) {
       </nav>
 
       <div className={styles.desktopCta}>
-        <Bookbutton />
+        <Bookbutton variant="nav" label="Book a property" href="/book" />
       </div>
 
       {/* Mobile hamburger trigger */}
@@ -100,7 +100,7 @@ export default function Menu({ logoSrc }) {
           style={{ "--stagger-index": MENU_LINKS.length }}
           onClick={closeMenu}
         >
-          <Bookbutton />
+          <Bookbutton variant="nav" label="Book a property" href="/book" />
         </div>
       </nav>
     </header>

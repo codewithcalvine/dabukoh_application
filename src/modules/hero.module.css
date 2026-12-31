@@ -1,12 +1,23 @@
 .hero {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 100svh;
   min-height: 600px;
   max-height: 1400px;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background-color: #0b0b0b;
+}
+
+.hero :global(video),
+.hero :global(img) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .herocontent {
@@ -21,6 +32,7 @@
   max-width: 1000px;
   margin: 0;
   padding: 0 clamp(1.25rem, 4vw, 3rem);
+  container-type: inline-size;
   pointer-events: none;
 }
 
@@ -28,17 +40,30 @@
   max-width: 100%;
   margin: 0 0 clamp(2.5rem, 6vh, 4rem) 0;
   font-family: var(--PrimaryFont, 'Roboto Slab', serif);
-  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
-  font-weight: var(--PrimaryFontWeight, 800);
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  font-weight: 900;
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--PrimaryColor, #F3EEE3);
   pointer-events: auto;
 }
 
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.herotext :global(.hero-split-line),
 .herotext :global(.split-line) {
   overflow: hidden;
   padding-bottom: 0.14em;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.herotext :global(.hero-split-line) {
+  white-space: nowrap;
+  will-change: transform;
 }
 
 @media (max-width: 768px) {
@@ -52,14 +77,13 @@
   }
 
   .herotext {
-    max-width: 92%;
-    margin: 0 0 1.5rem 0;
-    font-size: clamp(1.3rem, 5.2vw, 1.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-  }
-
-  .herotext br {
-    display: none;
+    max-width: 100%;
+    margin: 0 0 2rem 0;
+    font-size: clamp(2rem, 9.2cqi, 3.25rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 }
